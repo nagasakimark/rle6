@@ -336,25 +336,25 @@ const osk={
  p15:[215,215,'Ajikawaguchi','安治川口'],us:[150,215,'Universal City','ユニバーサルシティ',{i:'coaster',d:[-20,-42,'m']}],p17:[90,215,'Sakurajima','桜島']};
 const MAPS={
 nagasaki:{name:'Nagasaki',ja:'長崎の路面電車',v:'tram',st:nag,sfx:'',home:'ns',home2:['ns','pp','sc','dj'],
- lines:{blue:{en:'Blue Line',ja:'1系統(青)',c:'#1f6fd1',o:-7,p:[...north,'go','oh','dj','sh','nh','kk','si','so']},
-  red:{en:'Red Line',ja:'3系統(赤)',c:'#dc3030',o:0,p:[...north,[375,200],'sk','ch','su','sd','sn','ho']},
-  green:{en:'Green Line',ja:'5系統(緑)',c:'#1d9a4b',o:7,p:['is','oc','ok','mc','sh','nh','ar','mg','ch','su','sd','sn','ho']}}},
+ lines:{blue:{en:'Blue Line',ja:'1系統(青)',c:'#1f6fd1',p:[...north,'go','oh','dj','sh','nh','kk','si','so']},
+  red:{en:'Red Line',ja:'3系統(赤)',c:'#dc3030',p:[...north,[375,200],'sk','ch','su','sd','sn','ho']},
+  green:{en:'Green Line',ja:'5系統(緑)',c:'#1d9a4b',p:['is','oc','ok','mc','sh','nh','ar','mg','ch','su','sd','sn','ho']}}},
 fukuoka:{name:'Fukuoka',ja:'福岡市の地下鉄',v:'train',st:fuk,sfx:' Station',home:'hk',home2:['hk','k8','ap','k6'],
- lines:{ap:{en:'Airport Line',ja:'空港線',c:'#f08300',o:0,p:['k1','k2','k3','k4','k5','k6','k7','k8','k9',[590,230],'k10','hk','k12','ap']},
-  hz:{en:'Hakozaki Line',ja:'箱崎線',c:'#0079c2',o:0,p:['k9','h2','h3','h4','h5','h6','h7']},
-  nn:{en:'Nanakuma Line',ja:'七隈線',c:'#1d9a4b',o:0,p:['n1','n2','n3',[60,465],'n4',[95,500],'n5','n6',[165,500],'n7','n8','n9','n10','n11','n12','n13',[410,390],'n14','n15','n16','n17','hk']}}},
+ lines:{ap:{en:'Airport Line',ja:'空港線',c:'#f08300',p:['k1','k2','k3','k4','k5','k6','k7','k8','k9',[590,230],'k10','hk','k12','ap']},
+  hz:{en:'Hakozaki Line',ja:'箱崎線',c:'#0079c2',p:['k9','h2','h3','h4','h5','h6','h7']},
+  nn:{en:'Nanakuma Line',ja:'七隈線',c:'#1d9a4b',p:['n1','n2','n3',[60,465],'n4',[95,500],'n5','n6',[165,500],'n7','n8','n9','n10','n11','n12','n13',[410,390],'n14','n15','n16','n17','hk']}}},
 osaka:{name:'Osaka',ja:'大阪の電車',v:'train',st:osk,sfx:' Station',home:'um',home2:['um','so','te','na'],
- lines:{ms:{en:'Midosuji Line',ja:'御堂筋線',c:'#d9252b',o:0,p:['m11','m12','so','m14',[430,90],'m15','um','m17','hm','sb','na','m21',[430,450],'m22',[480,500],[520,500],'te','m24',[610,490],'m25','ng','m27','m28','m29','m30']},
-  ch:{en:'Chuo Line',ja:'中央線',c:'#1d9a4b',o:0,p:['c9','c10','ok','c12',[240,265],'bt','c14','c15','hm','c17','c18','mo','c20','c21','c22','c23']},
-  lp:{en:'JR Loop Line',ja:'JR大阪環状線',c:'#e0561a',o:0,dash:1,ring:1,p:['te','o2',[640,435],'o3','ts','o5','mo','oc',[680,180],'o8',[640,140],'o9','o10','um','o12',[310,140],'o13',[270,180],'nk','bt','o16',[270,410],'o17',[310,450],'o18','si','te']},
-  ym:{en:'JR Yumesaki Line',ja:'JRゆめ咲線',c:'#2a4f9c',o:0,dash:1,p:['nk','p15','us','p17']}}},
+ lines:{ms:{en:'Midosuji Line',ja:'御堂筋線',c:'#d9252b',p:['m11','m12','so','m14',[430,90],'m15','um','m17','hm','sb','na','m21',[430,450],'m22',[480,500],[520,500],'te','m24',[610,490],'m25','ng','m27','m28','m29','m30']},
+  ch:{en:'Chuo Line',ja:'中央線',c:'#1d9a4b',p:['c9','c10','ok','c12',[240,265],'bt','c14','c15','hm','c17','c18','mo','c20','c21','c22','c23']},
+  lp:{en:'JR Loop Line',ja:'JR大阪環状線',c:'#e0561a',dash:1,ring:1,p:['te','o2',[640,435],'o3','ts','o5','mo','oc',[680,180],'o8',[640,140],'o9','o10','um','o12',[310,140],'o13',[270,180],'nk','bt','o16',[270,410],'o17',[310,450],'o18','si','te']},
+  ym:{en:'JR Yumesaki Line',ja:'JRゆめ咲線',c:'#2a4f9c',dash:1,p:['nk','p15','us','p17']}}},
 tokyo:{name:'Tokyo',ja:'東京の電車',v:'train',st:tky,sfx:' Station',w:1000,home:'to',home2:['to','ue','gi','sj','sb'],
- lines:{gz:{en:'Ginza Line',ja:'銀座線',c:'#f39700',o:0,p:['sb','g2','g3','g4',[290,410],'am','g6',[405,425],'g7','sm',[640,425],'gi','ky','nb','mi','ka',[555,225],'se','uh',[555,145],[580,120],'ue','ia','ta','as']},
-  mr:{en:'Marunouchi Line',ja:'丸ノ内線',c:'#d9252b',o:0,p:['sj','m9','m10',[250,270],'m11','yt','am','m14',[420,360],[460,400],'m15','gi','to','ot','aw','oc','m21','kr',[420,160],'m23','m24','ik']},
-  asl:{en:'Asakusa Line',ja:'浅草線',c:'#e06a94',o:7,p:['dm','sm',[780,425],'hg',[800,405],[800,375],'tk',[760,335],'nb',[680,335],'ni','hn',[780,235],'ab','ku','as','hz','os']},
-  ym:{en:'JR Yamanote Line',ja:'JR山手線',c:'#1f7a45',o:4,dash:1,ring:1,p:['to','ka','ak','ok','ue','y6',[600,75],'y7',[565,40],'y8','y9','y10','y11','y12','ik',[190,40],[150,80],'y14','y15','y16','sj','yo','ha','sb',[150,470],'y21',[190,510],'y22','y23','y24','sn','y26',[530,510],'y27','y28',[600,440],'sm','yu','to']},
-  ut:{en:'JR Ueno-Tokyo Line',ja:'JR上野東京ライン',c:'#a8404c',o:4,dash:1,p:['ue','to','sm',[600,440],[530,510],'sn']},
-  sb:{en:'JR Sobu Line',ja:'JR総武線',c:'#b0a100',o:-4,p:['sj','yo','b12','b13','yt','b15','b16',[395,215],'b17','oc','ak','ab','ry']}}}};
+ lines:{gz:{en:'Ginza Line',ja:'銀座線',c:'#f39700',p:['sb','g2','g3','g4',[290,410],'am','g6',[405,425],'g7','sm',[640,425],'gi','ky','nb','mi','ka',[555,225],'se','uh',[555,145],[580,120],'ue','ia','ta','as']},
+  mr:{en:'Marunouchi Line',ja:'丸ノ内線',c:'#d9252b',p:['sj','m9','m10',[250,270],'m11','yt','am','m14',[420,360],[460,400],'m15','gi','to','ot','aw','oc','m21','kr',[420,160],'m23','m24','ik']},
+  asl:{en:'Asakusa Line',ja:'浅草線',c:'#e06a94',p:['dm','sm',[780,425],'hg',[800,405],[800,375],'tk',[760,335],'nb',[680,335],'ni','hn',[780,235],'ab','ku','as','hz','os']},
+  ym:{en:'JR Yamanote Line',ja:'JR山手線',c:'#1f7a45',dash:1,ring:1,p:['to','ka','ak','ok','ue','y6',[600,75],'y7',[565,40],'y8','y9','y10','y11','y12','ik',[190,40],[150,80],'y14','y15','y16','sj','yo','ha','sb',[150,470],'y21',[190,510],'y22','y23','y24','sn','y26',[530,510],'y27','y28',[600,440],'sm','yu','to']},
+  ut:{en:'JR Ueno-Tokyo Line',ja:'JR上野東京ライン',c:'#a8404c',dash:1,p:['ue','to','sm',[600,440],[530,510],'sn']},
+  sb:{en:'JR Sobu Line',ja:'JR総武線',c:'#b0a100',p:['sj','yo','b12','b13','yt','b15','b16',[395,215],'b17','oc','ak','ab','ry']}}}};
 const LEVELS=[{t:'レベル1',sub:'乗りかえなし',s:0},{t:'レベル2',sub:'乗りかえ1回',s:0},{t:'レベル3',sub:'英文にすきま',s:1}];
 const SCRIPTS=['英文 全部','英文 すきま','英文 頭文字'];
 const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty'];
@@ -411,6 +411,22 @@ osaka:`<rect x="-900" y="-600" width="2700" height="1900" fill="#f4efd9"/><path 
 tokyo:`<rect x="-900" y="-600" width="2700" height="1900" fill="#f4efd9"/><path d="M700-600q90 500 120 610t10 130-20 150 40 150 30 130h30V430q-30-60-40-140t20-160-20-130L790-600z" fill="#7cc8dc"/><path d="M640 566q0-30 40-32t90-30 60-50 140-24 1000-20v1000H640z" fill="#7cc8dc"/>
  <path d="M185 338h50v20h-50zM205 225q30-14 44 6t-10 26-40-8zM170 340h22v18h-22z" fill="#cfe3a9"/><path d="M618 42q40-24 90-4t50 44-60 10-80-10z" fill="#cfe3a9"/><path d="M425 285q50-14 96 20t10 42-90-4-16-58z" fill="#cfe3a9"/><path d="M-900 100Q-40 60 40 130t10 70-950 40zM-900 470Q0 440 90 500t40 80H-900z" fill="#cfe3a9"/>
  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M850 510q10-8 20 0t20 0M910 470q10-8 20 0t20 0M790 545q10-8 20 0t20 0"/></g>`};
+/* Lines sit exactly on their stops. Only where two or more lines share a track are they drawn side by side,
+   and a small stop there sits on the line (or between the lines) that really stops at it. */
+const plans={};
+function plan(){if(plans[mapKey])return plans[mapKey];
+ const L=Object.entries(M.lines),same=(a,b)=>a[0]==b[0]&&a[1]==b[1],all=L.flatMap(([,l])=>l.p.map(xy)),key=(a,b)=>[a.join(),b.join()].sort().join('|');
+ const inside=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],q=dx*dx+dy*dy,t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/q,off=Math.abs((p[0]-a[0])*dy-(p[1]-a[1])*dx)/Math.sqrt(q);return off<.6&&t>.001&&t<.999?t:0};
+ const cuts=Object.fromEntries(L.map(([k,l])=>{const o=[];l.p.map(xy).forEach((b,i,P)=>{if(i){const a=P[i-1],m=[];all.forEach(p=>{const t=inside(p,a,b);if(t&&!m.some(x=>same(x[1],p)))m.push([t,p])});m.sort((x,y)=>x[0]-y[0]).forEach(x=>o.push(x[1]))}if(!o.length||!same(o[o.length-1],b))o.push(b)});return[k,o]}));
+ const users={};for(const[k]of L)cuts[k].slice(1).forEach((b,i)=>{const a=cuts[k][i],u=users[key(a,b)]=users[key(a,b)]||[];if(!u.some(x=>x.k==k))u.push({k,a})});
+ const paths={},at={};
+ for(const[k]of L){const P=cuts[k],seg=P.slice(1).map((b,i)=>{const a=P[i],n=Math.hypot(b[0]-a[0],b[1]-a[1]),u=users[key(a,b)],me=u.findIndex(x=>x.k==k),side=(me-(u.length-1)/2)*7*(same(u[0].a,a)?1:-1);return{d:[(b[0]-a[0])/n,(b[1]-a[1])/n],o:side}});
+  const shift=(p,g)=>[p[0]-g.d[1]*g.o,p[1]+g.d[0]*g.o],out=[];
+  P.forEach((p,i)=>{const g=seg[i-1],h=seg[i];let q;if(!g)q=[shift(p,h)];else if(!h)q=[shift(p,g)];else{const c=g.d[0]*h.d[1]-g.d[1]*h.d[0],A=shift(p,g),B=shift(p,h);if(Math.abs(c)<.05)q=Math.abs(g.o-h.o)<.01?[A]:[A,B];else{const t=((B[0]-A[0])*h.d[1]-(B[1]-A[1])*h.d[0])/c;q=[[A[0]+g.d[0]*t,A[1]+g.d[1]*t]]}}
+   out.push(...q);const w=(at[p.join()]=at[p.join()]||{});w[k]=[q.reduce((x,y)=>x+y[0],0)/q.length,q.reduce((x,y)=>x+y[1],0)/q.length]});
+  paths[k]=out.map((p,i)=>(i?'L':'M')+p.map(v=>v.toFixed(2)).join(' ')).join('')}
+ const pos={};for(const[id,v]of Object.entries(M.st)){const w=at[[v[0],v[1]].join()],on=v[4]?[]:L.filter(([k,l])=>l.p.includes(id)).map(([k])=>w[k]);pos[id]=on.length?[0,1].map(i=>on.reduce((a,b)=>a+b[i],0)/on.length):[v[0],v[1]]}
+ return plans[mapKey]={paths,pos}}
 const cx2=document.createElement('canvas').getContext('2d');
 const wide=(t,f)=>{cx2.font=f+' "M PLUS Rounded 1c","Yu Gothic UI",sans-serif';return cx2.measureText(t).width};
 function sign(k,[x,y,en,j,m]){const w=Math.ceil(Math.max(wide(en,'800 16px'),wide(j,'700 13px')))+(m.i?56:20),[dx,dy,e]=m.d,L=e=='s'?dx:e=='e'?dx-w:dx-w/2,T=dy-20,tx=L+(m.i?46:10);
@@ -419,10 +435,10 @@ function sign(k,[x,y,en,j,m]){const w=Math.ceil(Math.max(wide(en,'800 16px'),wid
  const tag=(c,t,f)=>`<g class="tag ${c}"><rect x="${gx}" y="${gy}" width="74" height="19" rx="9" fill="${f}"/><text x="${gx+37}" y="${gy+14}" text-anchor="middle">${t}</text></g>`;
  return `<path class="lead" d="M0 0L${px} ${py}"/><rect class="plate" x="${L}" y="${T}" width="${w}" height="40" rx="9"/>${m.i?`<rect x="${L+4}" y="${T+3}" width="36" height="34" rx="6" fill="#fff"/><svg x="${L+6}" y="${T+4}" width="32" height="32" viewBox="0 0 48 48">${I[m.i]}</svg>`:''}<text x="${tx}" y="${T+18}">${en}</text><text class="ja" x="${tx}" y="${T+34}">${j}</text>${tag('s','今ここ','#8f3510')}${tag('d','ゴール','#0b7a5b')}`}
 function draw(){
- const L=Object.entries(M.lines);
+ const L=Object.entries(M.lines),PL=plan();
  $('#map').innerHTML=SCENE[mapKey].replaceAll('<g fill="none" stroke="#fff"','<g class="wave" fill="none" stroke="#fff"').replace(/(<g transform="translate\([\d ]+\)">)([\s\S]*?)<\/g>/,'$1<g class="boat">$2</g></g>')+
- L.map(([k,l])=>{const d=dstr(l.p.map(xy),l.o);return `<g class="line" data-l="${k}"><path class="leg" d="${d}" stroke="${l.c}" stroke-width="7"/>`+(l.dash?`<path class="leg" d="${d}" stroke="#fff" stroke-width="3" stroke-dasharray="7 9" style="stroke-linecap:butt"/>`:'')+'</g>'}).join('')+'<g id="hl"></g>'+
- Object.entries(M.st).sort((a,b)=>!!a[1][4]-!!b[1][4]).map(([k,p],n)=>`<g class="stop ${p[4]?'major':''}" data-s="${k}" transform="translate(${p[0]} ${p[1]})" ${p[4]?`role="button" aria-label="${p[2]}"`:''}><g class="sc"><g class="pi" style="animation-delay:${n*7}ms">${p[4]?sign(k,p):''}<circle class="hit" r="${p[4]?24:7}" fill="#fff" opacity="0"/><circle class="dot" r="${p[4]?11:5}" fill="#fff" stroke="#17343b" stroke-width="${p[4]?4:2}"/><g class="num"></g>${p[4]?'':`<title>${p[2]} ${p[3]}</title>`}</g></g></g>`).join('')+
+ L.map(([k,l])=>{const d=PL.paths[k];return `<g class="line" data-l="${k}"><path class="leg" d="${d}" stroke="${l.c}" stroke-width="7"/>`+(l.dash?`<path class="leg" d="${d}" stroke="#fff" stroke-width="3" stroke-dasharray="7 9" style="stroke-linecap:butt"/>`:'')+'</g>'}).join('')+'<g id="hl"></g>'+
+ Object.entries(M.st).sort((a,b)=>!!a[1][4]-!!b[1][4]).map(([k,p],n)=>`<g class="stop ${p[4]?'major':''}" data-s="${k}" transform="translate(${PL.pos[k].join(' ')})" ${p[4]?`role="button" aria-label="${p[2]}"`:''}><g class="sc"><g class="pi" style="animation-delay:${n*7}ms">${p[4]?sign(k,p):''}<circle class="hit" r="${p[4]?24:7}" fill="#fff" opacity="0"/><circle class="dot" r="${p[4]?11:5}" fill="#fff" stroke="#17343b" stroke-width="${p[4]?4:2}"/><g class="num"></g>${p[4]?'':`<title>${p[2]} ${p[3]}</title>`}</g></g></g>`).join('')+
  '<g id="dust" pointer-events="none"></g>'+
  '<g id="tram" pointer-events="none"></g>';
  $('#key').innerHTML=L.map(([k,l])=>`<span><i class="${l.dash?'dash':''}" style="--k:${l.c};background-color:${l.c}"></i>${l.en}</span>`).join('');
