@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tram Helper</title>
-<meta name="claude:search" content="A two-player English speaking game for one shared Chromebook. One student is a traveler with a secret destination, the other is a resident who gives directions with changes on a colourful tram map of Nagasaki or a train map of Fukuoka, Osaka or Tokyo. Pairs build sentences from blocks, say them aloud, watch the tram ride and collect stamps. A QR code button shares the page. Also called train directions roleplay, 電車の乗りかえ.">
+<meta name="claude:search" content="A two-player English speaking game for one shared Chromebook. One student is a traveler with a secret destination, the other is a resident who gives directions with changes on a colourful tram map of Nagasaki or a train map of Fukuoka, Osaka, Tokyo or London. Pairs build sentences from blocks, say them aloud, watch the tram ride and collect stamps. A QR code button shares the page. Also called train directions roleplay, 電車の乗りかえ.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#17343b;--sea:#7cc8dc;--land:#f4efd9;--tram:#0b7a5b;--T:#e2632b;--R:#0c7f86;--sun:#ffc933;--paper:#fffdf6}
@@ -47,12 +47,12 @@ h1{margin:0;padding:10px 26px 6px;font-size:clamp(36px,4.6vw,58px);line-height:1
 #logo p{margin:0;padding:6px 26px 8px;background:var(--city,#0b7a5b);color:#fff;font-size:17px;font-weight:800;transition:background .4s}
 #hero #qr{top:18px;right:max(3vw,16px);background:#fff;display:flex;align-items:center;gap:9px;padding:8px 18px;box-shadow:0 5px 0 #17343b33}#qr svg{width:28px;height:28px}
 #qrcode{width:min(58vh,78vw,440px);height:auto;display:block}
-#pick{position:relative;background:var(--paper);padding:14px max(3vw,16px) 20px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) auto;gap:24px;align-items:end;border-top:8px solid var(--city,#0b7a5b);transition:border-color .4s}
+#pick{position:relative;background:var(--paper);padding:14px max(3vw,16px) 20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) auto;gap:22px;align-items:end;border-top:8px solid var(--city,#0b7a5b);transition:border-color .4s}
 #pick h2{font-size:17px;margin:0 0 8px}
 .opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
-.opts button{position:relative;background:var(--k);color:#fff;padding:8px 10px;line-height:1.2;height:132px;border-radius:18px;box-shadow:0 6px 0 #17343b30,inset 0 -40px 0 #0000001f;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.opts button{position:relative;background:var(--k);color:#fff;padding:8px 4px;line-height:1.2;height:132px;border-radius:18px;box-shadow:0 6px 0 #17343b30,inset 0 -40px 0 #0000001f;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
 .opts button small{display:block;font-size:14px}
-.opts button .pics{display:flex;justify-content:center;gap:0;height:56px}.opts .pics svg{width:54px;height:54px;background:#fff;border-radius:50%;padding:7px;margin:0 -5px;border:3px solid var(--k);transition:transform .25s cubic-bezier(.3,2,.5,1)}
+.opts button .pics{display:flex;justify-content:center;gap:0;height:56px}.opts .pics svg{width:50px;height:50px;background:#fff;border-radius:50%;padding:7px;margin:0 -7px;border:3px solid var(--k);transition:transform .25s cubic-bezier(.3,2,.5,1)}
 .opts button:hover .pics svg:nth-child(odd){transform:translateY(-5px) rotate(-8deg)}.opts button:hover .pics svg:nth-child(even){transform:translateY(-7px) rotate(8deg)}
 .opts button .lv{width:100%;height:52px;background:#fff;border-radius:12px}
 .opts button[aria-pressed=true]{outline:5px solid var(--sun);outline-offset:2px;animation:chosen .4s cubic-bezier(.3,2,.5,1)}@keyframes chosen{40%{transform:scale(1.06) rotate(-1deg)}}
@@ -99,7 +99,7 @@ h1{margin:0;padding:10px 26px 6px;font-size:clamp(36px,4.6vw,58px);line-height:1
 #key span{display:inline-flex;align-items:center;gap:7px}#key i{width:22px;height:8px;border-radius:4px}
 #key i.dash{background-image:repeating-linear-gradient(90deg,transparent 0 5px,#fff 5px 9px)!important;border-block:2px solid var(--k);height:9px}
 #zoom{position:absolute;left:10px;bottom:46px;display:grid;gap:6px}
-#zoom button{width:46px;height:46px;padding:0;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center}
+#zoom.top{left:auto;right:12px;top:12px;bottom:auto;grid-auto-flow:column}#zoom button{width:46px;height:46px;padding:0;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center}
 #zoom svg{width:24px;height:24px;stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #map text{font-weight:800;font-size:16px;fill:var(--ink)}
 #map .ja{font-size:13px;font-weight:700}
@@ -150,7 +150,7 @@ h1{margin:0;padding:10px 26px 6px;font-size:clamp(36px,4.6vw,58px);line-height:1
 </style>
 <main id="game" hidden>
  <header id="bar"><div class="seat" id="seatL"></div>
-  <div id="mid"><button id="quit">ホーム</button><div id="stamps"></div><button id="script" title="英文の見え方"></button><button id="snd">音 オン</button><button id="full">全画面</button></div>
+  <div id="mid"><button id="quit">ホーム</button><div id="stamps"></div><button id="script" title="英文の見え方"></button><button id="snd">音 オン</button><button id="gd">ガイド オン</button><button id="full">全画面</button></div>
   <div class="seat" id="seatR"></div></header>
  <div id="play"><div id="mapbox"><svg id="map" viewBox="0 0 900 566" role="group" aria-label="地図"></svg><div id="key"></div>
    <div id="zoom"><button id="zin" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button><button id="zout" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button id="zall" aria-label="全体"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
@@ -171,6 +171,13 @@ h1{margin:0;padding:10px 26px 6px;font-size:clamp(36px,4.6vw,58px);line-height:1
 </style>
 <style>
 button{transition:transform .12s,filter .12s}button:hover{filter:brightness(1.05)}button:active{transform:scale(.94)}
+#coach{position:fixed;inset:0;pointer-events:none;z-index:4;animation:fade .25s}#coach>svg:first-child{position:absolute;width:100%;height:100%}.shade{fill:#0b2a33;fill-opacity:.55}#coach.soft .shade{fill-opacity:.28}
+#hand{position:absolute;width:62px;height:72px;left:0;top:0;filter:drop-shadow(0 4px 4px #0006)}#hand path{fill:#fff;fill-opacity:1;animation:press .7s ease-in-out infinite alternate}@keyframes press{to{transform:translateY(9px)}}
+.tip{position:absolute;left:0;top:0;background:#fff;color:var(--ink);border:4px solid var(--T);border-radius:16px;padding:8px 14px;font-weight:800;font-size:19px;line-height:1.3;width:max-content;max-width:calc(100vw - 16px);display:flex;gap:10px;align-items:center;box-shadow:0 6px 0 #0004}
+.tip i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--T);color:#fff;font-style:normal;display:grid;place-items:center;font-size:19px}
+.tip.R{border-color:var(--R)}.tip.R i{background:var(--R)}.tip span{white-space:pre}
+.tip::after{content:"";position:absolute;width:16px;height:16px;background:#fff;border:solid var(--b,var(--T));border-width:4px 4px 0 0}.tip.R::after{--b:var(--R)}
+.tip.toR::after{right:-12px;top:calc(50% - 10px);transform:rotate(45deg)}.tip.toL::after{left:-12px;top:calc(50% - 10px);transform:rotate(225deg)}.tip.toD::after{bottom:-12px;left:var(--ax,50%);transform:rotate(135deg)}.tip.toU::after{top:-12px;left:var(--ax,50%);transform:rotate(-45deg)}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 #fx i{position:absolute;width:12px;height:16px;border-radius:3px;animation:burst var(--t) cubic-bezier(.15,.7,.4,1) forwards}
 @keyframes burst{0%{transform:translate(0,0) rotate(0) scale(.3)}45%{transform:translate(calc(var(--x)*.8),var(--y)) rotate(var(--r)) scale(1);opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 520px)) rotate(calc(var(--r)*3)) scale(.9);opacity:0}}
@@ -199,6 +206,7 @@ button{transition:transform .12s,filter .12s}button:hover{filter:brightness(1.05
 .wave{animation:wave 3s ease-in-out infinite alternate}@keyframes wave{to{transform:translateX(12px)}}.boat{animation:boat 2.2s ease-in-out infinite alternate}@keyframes boat{from{transform:rotate(-2deg)}to{transform:rotate(3deg) translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<div id="coach" aria-hidden="true" hidden><svg><mask id="holes"><rect width="100%" height="100%" fill="#fff"/><path fill="#000"/></mask><rect class="shade" width="100%" height="100%" mask="url(#holes)"/></svg><div id="tips"></div><svg id="hand" viewBox="0 0 60 70"><path d="M22 64Q8 46 5 38q-1-5 4-5 4 1 9 8V11q0-6 5.500-6T29 11v17q1-3 5-3t5 4q2-3 5-2t4 5q3-2 5 0t2 6q0 18-7 26z" fill="#fff" stroke="#17343b" stroke-width="3.500" stroke-linejoin="round"/></svg></div>
 <div id="over" hidden></div><div id="fx" aria-hidden="true"></div>
 
 <script>
@@ -232,6 +240,23 @@ crepe:'<circle cx="17" cy="14" r="7" fill="#fff" stroke="#17343b" stroke-width="
 sumo:'<path d="M5 44q-2-20 19-20t19 20z" fill="#f3c9a3" stroke="#17343b" stroke-width="1.600"/><path d="M11 36q13 6 26 0l1 8H10z" fill="#3b4fa0"/><circle cx="24" cy="17" r="10" fill="#f3c9a3" stroke="#17343b" stroke-width="1.600"/><path d="M14 15q1-9 10-9t10 9q-10-6-20 0z" fill="#17343b"/><ellipse cx="24" cy="5" rx="5" ry="3" fill="#17343b"/><circle cx="20.500" cy="18" r="1.300" fill="#17343b"/><circle cx="27.500" cy="18" r="1.300" fill="#17343b"/><path d="M21 22q3 2 6 0" stroke="#17343b" stroke-width="1.400" fill="none"/>',
 skytree:'<path d="M24 1v14" stroke="#66747a" stroke-width="2.500"/><path d="M20 14h8l3 32H17z" fill="#dfe9ee" stroke="#17343b" stroke-width="1.400"/><path d="M19 27l11 8M18 37l12 8M29 27l-11 8M30 37l-12 8" stroke="#7c98a5" stroke-width="1.300"/><path d="M17 19h14l-2 5H19zM19 11h10l-1 4h-8z" fill="#3b7dd8" stroke="#17343b" stroke-width="1.300"/>',
 ttower:'<path d="M24 1v8" stroke="#17343b" stroke-width="2"/><path d="M22 8h4l4 20 10 18h-8q-8-14-16 0H8l10-18z" fill="#e8502a" stroke="#17343b" stroke-width="1.500" stroke-linejoin="round"/><path d="M17 25h14v5H17z" fill="#fff" stroke="#17343b" stroke-width="1.400"/><path d="M21 15h6M20 20h8M15 36h18" stroke="#fff" stroke-width="1.800"/>',
+bigben:'<path d="M17 16h14v30H17z" fill="#e3c684" stroke="#17343b" stroke-width="1.500"/><path d="M15 14h18v13H15z" fill="#d6b36a" stroke="#17343b" stroke-width="1.500"/><circle cx="24" cy="20.500" r="5" fill="#fff" stroke="#17343b" stroke-width="1.300"/><path d="M24 17.500v3l2 1.500" fill="none" stroke="#17343b" stroke-width="1.300"/><path d="M16 14l8-12 8 12z" fill="#4f7f74" stroke="#17343b" stroke-width="1.500"/><path d="M21 31v12M24 31v12M27 31v12" stroke="#a8843f" stroke-width="1.300"/>',
+eye:'<path d="M24 24L14 46M24 24l10 22" stroke="#66747a" stroke-width="3"/><circle cx="24" cy="22" r="18" fill="none" stroke="#3b7dd8" stroke-width="2.500"/><path d="M24 4v36M6 22h36M11.300 9.300l25.400 25.400M36.700 9.300L11.300 34.700" stroke="#9fb8c4" stroke-width="1"/><g fill="#fff" stroke="#17343b" stroke-width="1.300"><circle cx="24" cy="4" r="3"/><circle cx="24" cy="40" r="3"/><circle cx="6" cy="22" r="3"/><circle cx="42" cy="22" r="3"/><circle cx="11.300" cy="9.300" r="3"/><circle cx="36.700" cy="34.700" r="3"/><circle cx="36.700" cy="9.300" r="3"/><circle cx="11.300" cy="34.700" r="3"/></g><circle cx="24" cy="22" r="2.500" fill="#17343b"/>',
+guard:'<path d="M14 22Q12 3 24 3t10 19z" fill="#29363a"/><path d="M16 21h16v6q0 7-8 7t-8-7z" fill="#f3c9a3" stroke="#17343b" stroke-width="1.300"/><path d="M11 46q0-13 13-13t13 13z" fill="#d2342b" stroke="#17343b" stroke-width="1.500"/><path d="M16 23q-1 8 8 11 9-3 8-11" fill="none" stroke="#f0b400" stroke-width="1.600"/><circle cx="21" cy="25" r="1.200" fill="#17343b"/><circle cx="27" cy="25" r="1.200" fill="#17343b"/><path d="M24 36v9" stroke="#f0b400" stroke-width="2" stroke-dasharray="1.500 2"/><path d="M12 43h24" stroke="#fff" stroke-width="2"/>',
+tbridge:'<path d="M0 38h48v8H0z" fill="#58b5cf"/><path d="M0 32h48v4H0z" fill="#3b7dd8" stroke="#17343b"/><path d="M9 14h9v27H9zM30 14h9v27h-9z" fill="#e3d3ae" stroke="#17343b" stroke-width="1.400"/><path d="M8 14l5.500-11L19 14zM29 14l5.500-11L40 14z" fill="#66747a" stroke="#17343b" stroke-width="1.300"/><path d="M18 17h12v3.500H18z" fill="#3b7dd8" stroke="#17343b"/><path d="M0 20q7 3 9 11M48 20q-7 3-9 11" fill="none" stroke="#3b7dd8" stroke-width="2"/><path d="M12 20h3v5h-3zM33 20h3v5h-3z" fill="#17343b"/>',
+greek:'<path d="M3 17L24 5l21 12z" fill="#e8e2d0" stroke="#17343b" stroke-width="1.500"/><path d="M5 17h38v4H5z" fill="#d6cdb4" stroke="#17343b" stroke-width="1.300"/><path d="M7 21h5v18H7zM16 21h5v18h-5zM27 21h5v18h-5zM36 21h5v18h-5z" fill="#fff" stroke="#17343b" stroke-width="1.300"/><path d="M3 39h42v5H3z" fill="#d6cdb4" stroke="#17343b" stroke-width="1.500"/><circle cx="24" cy="12.500" r="2.500" fill="#c9922e"/>',
+dino:'<path d="M30 5h12q4 0 4 5v4H34v5q9 3 9 13H32v13h-6V34h-6v11h-6V33Q4 32 2 20q7 7 14 5 9-3 10-10V9q0-4 4-4z" fill="#5fa85a" stroke="#17343b" stroke-width="1.600" stroke-linejoin="round"/><circle cx="36" cy="9.500" r="1.600" fill="#17343b"/><path d="M36 14l1.500 3 1.500-3 1.500 3 1.500-3" fill="#fff" stroke="#17343b"/><path d="M33 23l5 2-1 3" fill="none" stroke="#17343b" stroke-width="1.800"/>',
+teddy:'<circle cx="13" cy="10" r="6" fill="#b87a45" stroke="#17343b" stroke-width="1.400"/><circle cx="35" cy="10" r="6" fill="#b87a45" stroke="#17343b" stroke-width="1.400"/><ellipse cx="24" cy="38" rx="14" ry="9" fill="#1f7a45" stroke="#17343b" stroke-width="1.500"/><circle cx="24" cy="19" r="14" fill="#c98b53" stroke="#17343b" stroke-width="1.500"/><ellipse cx="24" cy="24" rx="6.500" ry="5" fill="#f3dcb8"/><circle cx="19" cy="16" r="1.800" fill="#17343b"/><circle cx="29" cy="16" r="1.800" fill="#17343b"/><path d="M22 21.500h4l-2 2.500zM24 24v2" fill="#17343b" stroke="#17343b"/><path d="M17 33l7 3 7-3v6l-7-3-7 3z" fill="#ffc933" stroke="#17343b"/>',
+park:'<path d="M0 38h48v8H0z" fill="#8cc46f"/><path d="M12 26h5v15h-5zM33 29h4v12h-4z" fill="#8a5a33"/><circle cx="14" cy="17" r="12" fill="#4f9d4a" stroke="#17343b" stroke-width="1.400"/><circle cx="35" cy="23" r="9" fill="#6cb35f" stroke="#17343b" stroke-width="1.400"/><path d="M19 36h14M21 36v6M31 36v6M19 32h14" stroke="#8a4b26" stroke-width="2.500"/>',
+dome:'<path d="M24 2v7M21.500 4.500h5" stroke="#c9922e" stroke-width="2"/><path d="M20 9h8v5h-8z" fill="#e8e2d0" stroke="#17343b" stroke-width="1.200"/><path d="M11 27a13 14 0 0126 0z" fill="#8fa7b0" stroke="#17343b" stroke-width="1.500"/><path d="M11 27h26v7H11z" fill="#fff" stroke="#17343b" stroke-width="1.400"/><path d="M4 34h40v11H4z" fill="#e8e2d0" stroke="#17343b" stroke-width="1.500"/><path d="M14 28v5M19 28v5M24 28v5M29 28v5M34 28v5" stroke="#17343b"/><path d="M21 38a3 3 0 016 0v7h-6z" fill="#5b2a20"/><path d="M9 37h5v5H9zM34 37h5v5h-5z" fill="#7fb7d4"/>',
+penguin:'<path d="M10 28Q10 4 24 4t14 24-14 17-14-17z" fill="#29363a" stroke="#17343b"/><path d="M15 29q0-12 9-13 9 1 9 13t-9 14-9-14z" fill="#fff"/><circle cx="19.500" cy="14" r="2.500" fill="#fff"/><circle cx="28.500" cy="14" r="2.500" fill="#fff"/><circle cx="20" cy="14" r="1.200" fill="#17343b"/><circle cx="28" cy="14" r="1.200" fill="#17343b"/><path d="M20 18h8l-4 5zM13 43h9v3h-9zM26 43h9v3h-9z" fill="#f39700"/>',
+lion:'<path d="M24 3l5 4 6-1 1 6 5 4-3 5 2 6-6 2-2 6-6-1-2 0-2 0-6 1-2-6-6-2 2-6-3-5 5-4 1-6 6 1z" fill="#b8671f" stroke="#17343b" stroke-width="1.300"/><circle cx="24" cy="20" r="11" fill="#eab353" stroke="#17343b" stroke-width="1.300"/><circle cx="20" cy="18" r="1.600" fill="#17343b"/><circle cx="28" cy="18" r="1.600" fill="#17343b"/><path d="M21.500 21.500h5L24 24zM24 24v2M20 27q4 2 8 0" fill="#17343b" stroke="#17343b" stroke-width="1.200"/><path d="M9 38h30v8H9z" fill="#a9b1b2" stroke="#17343b" stroke-width="1.500"/>',
+star:'<path d="M24 3l6 13 14 2-10 10 2.500 14L24 35l-12.500 7L14 28 4 18l14-2z" fill="#ffc933" stroke="#17343b" stroke-width="1.700" stroke-linejoin="round"/><circle cx="20" cy="21" r="1.800" fill="#17343b"/><circle cx="28" cy="21" r="1.800" fill="#17343b"/><path d="M19 26q5 5 10 0" fill="none" stroke="#17343b" stroke-width="1.800"/>',
+arch:'<path d="M4 30Q24-14 44 30" fill="none" stroke="#17343b" stroke-width="5"/><path d="M4 30Q24-14 44 30" fill="none" stroke="#fff" stroke-width="2.500"/><path d="M2 27q22-9 44 0v13q-22 7-44 0z" fill="#d8dfe2" stroke="#17343b" stroke-width="1.500"/><ellipse cx="24" cy="29.500" rx="16" ry="5" fill="#4aa84f"/><path d="M24 24.500v10" stroke="#fff" stroke-width="1.300"/><path d="M7 35v5M15 37v5M24 38v5M33 37v5M41 35v5" stroke="#d2342b" stroke-width="3"/>',
+zebra:'<path d="M0 14h48v26H0z" fill="#55666b"/><path d="M4 16h6v22H4zM14 16h6v22h-6zM24 16h6v22h-6zM34 16h6v22h-6z" fill="#fff"/><path d="M44 8v34" stroke="#fff" stroke-width="3"/><path d="M44 12v5M44 22v5M44 32v5" stroke="#17343b" stroke-width="3"/><circle cx="44" cy="6" r="4" fill="#f39700" stroke="#17343b" stroke-width="1.200"/>',
+fruit:'<path d="M3 26h42l-4 18H7z" fill="#c98b53" stroke="#17343b" stroke-width="1.500"/><path d="M5 32h38M7 38h34" stroke="#8a5a33" stroke-width="1.500"/><g stroke="#17343b" stroke-width="1.300"><circle cx="13" cy="20" r="7" fill="#d2342b"/><circle cx="35" cy="20" r="7" fill="#5fa85a"/><circle cx="24" cy="17" r="8" fill="#f39700"/></g><path d="M13 13q0-4 3-5M35 13q0-4 3-5M24 9q1-4 4-5" fill="none" stroke="#17343b" stroke-width="1.500"/><path d="M3 26h42v3H3z" fill="#e0ac74"/>',
+screen:'<path d="M4 6h40v26H4z" fill="#29363a" stroke="#17343b" stroke-width="1.500"/><path d="M7 9h16v11H7z" fill="#d94f7d"/><path d="M25 9h16v11H25z" fill="#3b7dd8"/><path d="M7 22h22v7H7z" fill="#ffc933"/><path d="M31 22h10v7H31z" fill="#4aa84f"/><path d="M12 12l6 2.500-6 2.500zM29 14.500h8" fill="#fff" stroke="#fff" stroke-width="1.500"/><path d="M9 32h5v12H9zM34 32h5v12h-5z" fill="#a9b1b2"/><circle cx="24" cy="38" r="3" fill="#f3c9a3"/><path d="M19 46q0-5 5-5t5 5z" fill="#e2632b"/>',
+bus:'<path d="M4 6h40v32H4z" fill="#d2342b" stroke="#17343b" stroke-width="1.600"/><path d="M7 10h8v8H7zM17 10h8v8h-8zM27 10h8v8h-8zM37 10h5v8h-5zM7 23h8v7H7zM17 23h8v7h-8zM27 23h8v7h-8z" fill="#bfe7f5"/><path d="M37 23h5v13h-5z" fill="#fff" stroke="#17343b"/><path d="M4 20h40" stroke="#ffc933" stroke-width="2"/><circle cx="13" cy="39" r="5" fill="#29363a"/><circle cx="33" cy="39" r="5" fill="#29363a"/><circle cx="13" cy="39" r="2" fill="#fff"/><circle cx="33" cy="39" r="2" fill="#fff"/>',
 sl:'<path d="M4 20h24v14H4z" fill="#29363a"/><path d="M28 12h15v22H28z" fill="#29363a" stroke="#17343b"/><path d="M31 16h8v8h-8z" fill="#ffc933"/><path d="M26 9h19v4H26zM8 10h7l-1 10H9z" fill="#55666b"/><path d="M2 34h44v3H2z" fill="#d2342b"/><circle cx="11" cy="39" r="5.500" fill="#fff" stroke="#17343b" stroke-width="2.500"/><circle cx="24" cy="39" r="5.500" fill="#fff" stroke="#17343b" stroke-width="2.500"/><circle cx="37" cy="39" r="5.500" fill="#fff" stroke="#17343b" stroke-width="2.500"/><circle cx="15" cy="5" r="3" fill="#a9b1b2"/><circle cx="21" cy="3" r="2" fill="#a9b1b2"/>',
 bridge:'<path d="M0 34h48v11H0z" fill="#58b5cf"/><path d="M2 36V26q22-14 44 0v10h-5q-4-9-9-9t-8 9q-3-9-8-9t-9 9z" fill="#c8bfa8" stroke="#17343b" stroke-width="1.500"/><path d="M2 21q22-14 44 0" fill="none" stroke="#17343b" stroke-width="2"/><path d="M10 17v7M24 14v7M38 17v7" stroke="#17343b" stroke-width="2.500"/><path d="M21 5h6l1 8h-8z" fill="#4f8f7c" stroke="#17343b" stroke-width="1.200"/>',
 plane:'<path d="M3 26l5-1 5 5 9-2L12 10l5-1 15 15 10-3q5-1 4 3-1 3-5 4L16 36q-5 1-7-2z" fill="#fff" stroke="#17343b" stroke-width="1.600" stroke-linejoin="round"/><path d="M5 26l3-1 5 5-3 2zM22 28l12-3-7 14-4 1z" fill="#3b7dd8" stroke="#17343b" stroke-width="1.400" stroke-linejoin="round"/>',
@@ -334,6 +359,25 @@ const osk={
  c14:[320,265,'Kujo','九条'],c15:[375,265,'Awaza','阿波座'],c17:[510,265,'Sakaisuji-Hommachi','堺筋本町'],c18:[590,265,'Tanimachi 4-chome','谷町四丁目'],
  c20:[735,265,'Midoribashi','緑橋'],c21:[780,265,'Fukaebashi','深江橋'],c22:[825,265,'Takaida','高井田'],c23:[865,265,'Nagata','長田'],
  p15:[215,215,'Ajikawaguchi','安治川口'],us:[150,215,'Universal City','ユニバーサルシティ',{i:'coaster',d:[-20,-42,'m']}],p17:[90,215,'Sakurajima','桜島']};
+/* London Underground, central part. lm = landmark [English, Japanese]: used as the destination name.
+   Changes and starting points use the real station name. */
+const ldn={
+ wp:[45,40,'Wembley Park','ウェンブリー・パーク',{i:'arch',lm:['Wembley Stadium','ウェンブリー・スタジアム'],d:[-40,44,'s']}],j1:[70,40,'Neasden','ニーズデン'],j2:[92,40,'Dollis Hill','ドリス・ヒル'],j3:[114,40,'Willesden Green','ウィルズデン・グリーン'],j4:[136,40,'Kilburn','キルバーン'],j5:[158,40,'West Hampstead','ウェスト・ハムステッド'],j6:[190,55,'Finchley Road','フィンチリー・ロード'],j7:[210,75,'Swiss Cottage','スイス・コテージ'],
+ sj:[232,97,"St John's Wood",'セント・ジョンズ・ウッド',{i:'zebra',lm:['Abbey Road','アビイ・ロード'],d:[18,-20,'s']}],bk:[270,135,'Baker Street','ベーカー・ストリート',{i:'star',lm:['Madame Tussauds','マダム・タッソー'],d:[-16,37,'e']}],
+ bo:[270,210,'Bond Street','ボンド・ストリート',{d:[-18,28,'e']}],gp:[330,350,'Green Park','グリーン・パーク',{i:'guard',lm:['Buckingham Palace','バッキンガム宮殿'],d:[-27,0,'e']}],wm:[520,450,'Westminster','ウェストミンスター',{i:'bigben',lm:['Big Ben','ビッグ・ベン'],d:[-6,44,'e']}],
+ wl:[740,490,'Waterloo','ウォータールー',{i:'eye',lm:['the London Eye','ロンドン・アイ'],d:[-18,36,'e']}],j8:[820,490,'Southwark','サザーク'],lb:[900,490,'London Bridge','ロンドン・ブリッジ',{i:'fruit',lm:['Borough Market','バラ・マーケット'],d:[-10,42,'m']}],j9:[965,490,'Bermondsey','バーモンジー'],
+ b1:[80,135,'Paddington','パディントン'],b2:[145,135,'Edgware Road','エッジウェア・ロード'],b3:[210,135,'Marylebone','メリルボーン'],b4:[330,170,"Regent's Park",'リージェンツ・パーク'],
+ ox:[370,210,'Oxford Circus','オックスフォード・サーカス',{i:'bus',lm:['Oxford Street','オックスフォード・ストリート'],d:[14,-70,'s']}],pc:[450,300,'Piccadilly Circus','ピカデリー・サーカス',{i:'screen',lm:['Piccadilly Circus','ピカデリー・サーカス'],d:[-4,-34,'s']}],
+ cx:[600,370,'Charing Cross','チャリング・クロス',{i:'lion',lm:['Trafalgar Square','トラファルガー広場'],d:[12,36,'e']}],em:[700,450,'Embankment','エンバンクメント'],b5:[740,520,'Lambeth North','ランベス・ノース'],b6:[740,548,'Elephant & Castle','エレファント＆キャッスル'],
+ c1:[60,210,'Notting Hill Gate','ノッティング・ヒル・ゲート'],c2:[110,210,'Queensway','クイーンズウェイ'],c3:[160,210,'Lancaster Gate','ランカスター・ゲート'],c4:[215,210,'Marble Arch','マーブル・アーチ'],
+ tc:[660,210,'Tottenham Court Road','トッテナム・コート・ロード',{d:[-18,-28,'e']}],hb:[760,210,'Holborn','ホルボーン',{i:'greek',lm:['the British Museum','大英博物館'],d:[18,-36,'s']}],c5:[815,210,'Chancery Lane','チャンセリー・レーン'],
+ sp:[870,250,"St Paul's",'セント・ポールズ',{i:'dome',lm:["St Paul's Cathedral",'セント・ポール大聖堂'],d:[-62,116,'m']}],c6:[910,290,'Bank','バンク'],c7:[955,245,'Liverpool Street','リバプール・ストリート'],
+ ec:[80,500,"Earl's Court",'アールズ・コート'],gr:[130,500,'Gloucester Road','グロスター・ロード'],sk:[180,500,'South Kensington','サウス・ケンジントン',{i:'dino',lm:['the Natural History Museum','自然史博物館'],d:[14,41,'m']}],
+ kn:[240,440,'Knightsbridge','ナイツブリッジ',{i:'teddy',lm:['Harrods','ハロッズ'],d:[-30,2,'e']}],hp:[285,395,'Hyde Park Corner','ハイド・パーク・コーナー',{i:'park',lm:['Hyde Park','ハイド・パーク'],d:[-28,4,'e']}],
+ ls:[660,300,'Leicester Square','レスター・スクウェア',{d:[22,20,'s']}],cg:[715,255,'Covent Garden','コヴェント・ガーデン'],p1:[760,125,'Russell Square','ラッセル・スクウェア'],p2:[760,40,"King's Cross St Pancras",'キングス・クロス・セント・パンクラス'],
+ ca:[660,30,'Camden Town','カムデン・タウン',{i:'penguin',lm:['London Zoo','ロンドン動物園'],d:[-20,4,'e']}],n1:[660,66,'Mornington Crescent','モーニントン・クレセント'],n2:[660,102,'Euston','ユーストン'],n3:[660,138,'Warren Street','ウォーレン・ストリート'],n4:[660,174,'Goodge Street','グッジ・ストリート'],n5:[775,525,'Kennington','ケニントン'],
+ d1:[245,500,'Sloane Square','スローン・スクウェア'],d2:[300,500,'Victoria','ヴィクトリア'],d3:[400,450,"St James's Park",'セント・ジェームズ・パーク'],d4:[725,425,'Temple','テンプル'],d5:[780,400,'Blackfriars','ブラックフライアーズ'],d6:[820,400,'Mansion House','マンション・ハウス'],d7:[858,400,'Cannon Street','キャノン・ストリート'],d8:[896,400,'Monument','モニュメント'],
+ th:[940,400,'Tower Hill','タワー・ヒル',{i:'tbridge',lm:['Tower Bridge','タワー・ブリッジ'],d:[-40,42,'m']}],d9:[985,375,'Aldgate East','オールドゲート・イースト']};
 const MAPS={
 nagasaki:{name:'Nagasaki',ja:'長崎の路面電車',v:'tram',st:nag,sfx:'',home:'ns',home2:['ns','pp','sc','dj'],
  lines:{blue:{en:'Blue Line',ja:'1系統(青)',c:'#1f6fd1',p:[...north,'go','oh','dj','sh','nh','kk','si','so']},
@@ -354,7 +398,14 @@ tokyo:{name:'Tokyo',ja:'東京の電車',v:'train',st:tky,sfx:' Station',w:1000,
   asl:{en:'Asakusa Line',ja:'浅草線',c:'#e06a94',p:['dm','sm',[780,425],'hg',[800,405],[800,375],'tk',[760,335],'nb',[680,335],'ni','hn',[780,235],'ab','ku','as','hz','os']},
   ym:{en:'JR Yamanote Line',ja:'JR山手線',c:'#1f7a45',dash:1,ring:1,p:['to','ka','ak','ok','ue','y6',[600,75],'y7',[565,40],'y8','y9','y10','y11','y12','ik',[190,40],[150,80],'y14','y15','y16','sj','yo','ha','sb',[150,470],'y21',[190,510],'y22','y23','y24','sn','y26',[530,510],'y27','y28',[600,440],'sm','yu','to']},
   ut:{en:'JR Ueno-Tokyo Line',ja:'JR上野東京ライン',c:'#a8404c',dash:1,p:['ue','to','sm',[600,440],[530,510],'sn']},
-  sb:{en:'JR Sobu Line',ja:'JR総武線',c:'#b0a100',p:['sj','yo','b12','b13','yt','b15','b16',[395,215],'b17','oc','ak','ab','ry']}}}};
+  sb:{en:'JR Sobu Line',ja:'JR総武線',c:'#b0a100',p:['sj','yo','b12','b13','yt','b15','b16',[395,215],'b17','oc','ak','ab','ry']}}},
+london:{name:'London',ja:'ロンドン地下鉄',v:'train',st:ldn,sfx:' Station',w:1000,home:'gp',home2:['gp','wl','pc','bk','sk'],
+ lines:{pi:{en:'Piccadilly Line',ja:'ピカデリー線',c:'#1c3f94',p:['ec','gr','sk','kn','hp','gp',[400,350],'pc','ls',[670,300],'cg','hb','p1','p2']},
+  ce:{en:'Central Line',ja:'セントラル線',c:'#dc241f',p:['c1','c2','c3','c4','bo','ox','tc','hb','c5',[830,210],'sp','c6','c7']},
+  ju:{en:'Jubilee Line',ja:'ジュビリー線',c:'#7d8790',p:['wp','j1','j2','j3','j4','j5',[175,40],'j6','j7','sj','bk','bo',[270,290],'gp',[430,450],'wm',[560,490],'wl','j8','lb','j9']},
+  ba:{en:'Bakerloo Line',ja:'ベーカールー線',c:'#a4612e',p:['b1','b2','b3','bk',[295,135],'b4','ox',[370,220],'pc',[520,370],'cx',[620,370],'em','wl','b5','b6']},
+  no:{en:'Northern Line',ja:'ノーザン線',c:'#29363a',p:['ca','n1','n2','n3','n4','tc','ls',[660,310],'cx',[620,370],'em','wl','n5']},
+  di:{en:'District Line',ja:'ディストリクト線',c:'#0a8a48',p:['ec','gr','sk','d1','d2',[320,500],[370,450],'d3','wm','em','d4',[750,400],'d5','d6','d7','d8','th',[960,400],'d9']}}}};
 const LEVELS=[{t:'レベル1',sub:'乗りかえなし',s:0},{t:'レベル2',sub:'乗りかえ1回',s:0},{t:'レベル3',sub:'英文にすきま',s:1}];
 const SCRIPTS=['英文 全部','英文 すきま','英文 頭文字'];
 const NUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine','thirty'];
@@ -368,7 +419,7 @@ const ways=(l,a,b)=>{const p=M.lines[l].p,i=p.indexOf(a),j=p.indexOf(b);if(!M.li
 const size=w=>w.filter(x=>typeof x=='string').length-1;
 const leg=(l,a,b)=>{const w=ways(l,a,b);return w[G?.way?.[l+a]||0]||w[0]}; /* G.way remembers which way round the pair counted */
 const count=(l,a,b)=>size(leg(l,a,b));
-const short=id=>M.st[id][2],nm=id=>M.st[id][2]+M.sfx, ja=id=>M.st[id][3];
+const short=id=>M.st[id][2],lm=id=>M.st[id][4]?.lm,nm=id=>lm(id)?lm(id)[0]:M.st[id][2]+M.sfx,jd=id=>lm(id)?lm(id)[1]:M.st[id][3],ja=id=>G&&id==G.dest?jd(id):M.st[id][3];
 const majors=()=>Object.keys(M.st).filter(k=>M.st[k][4]);
 const places=()=>majors().filter(k=>M.st[k][4].i);
 const direct=(a,b)=>Object.keys(M.lines).some(l=>has(l,a,b));
@@ -408,6 +459,9 @@ osaka:`<rect x="-900" y="-600" width="2700" height="1900" fill="#f4efd9"/><path 
  <path d="M900-40Q700 60 560 84T330 100 60 150-60 170" fill="none" stroke="#7cc8dc" stroke-width="20"/><path d="M700 60Q640 200 560 218T300 236 180 250" fill="none" stroke="#7cc8dc" stroke-width="10"/>
  <path d="M610 190h50v48h-50z" fill="#cfe3a9"/><path d="M940 40q-60 160 0 260t-30 260h900V0z" fill="#cfe3a9"/><path d="M650 512q50-20 100 10t0 100H640z" fill="#cfe3a9"/>
  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M20 290q10-8 20 0t20 0M70 470q10-8 20 0t20 0M140 510q10-8 20 0t20 0"/></g>`,
+london:`<rect x="-900" y="-600" width="2800" height="1900" fill="#f4efd9"/><path d="M80 235q80-14 130 20t20 60-90 0-60-80zM262 40q60-30 110 0t-10 34-90-4-10-30zM345 405q30-10 44 10t-20 22-24-32z" fill="#cfe3a9"/><path d="M-900 560Q0 520 60 566v500H-900zM850-60q120 30 150 110t900-40V-600z" fill="#cfe3a9"/>
+ <path d="M470 900Q480 540 560 478 620 452 720 474 800 486 860 444 930 440 1000 446 1200 470 1900 440" fill="none" stroke="#7cc8dc" stroke-width="25"/>
+ <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M600 470q8-7 16 0t16 0M935 446q8-7 16 0t16 0"/></g>`,
 tokyo:`<rect x="-900" y="-600" width="2700" height="1900" fill="#f4efd9"/><path d="M700-600q90 500 120 610t10 130-20 150 40 150 30 130h30V430q-30-60-40-140t20-160-20-130L790-600z" fill="#7cc8dc"/><path d="M640 566q0-30 40-32t90-30 60-50 140-24 1000-20v1000H640z" fill="#7cc8dc"/>
  <path d="M185 338h50v20h-50zM205 225q30-14 44 6t-10 26-40-8zM170 340h22v18h-22z" fill="#cfe3a9"/><path d="M618 42q40-24 90-4t50 44-60 10-80-10z" fill="#cfe3a9"/><path d="M425 285q50-14 96 20t10 42-90-4-16-58z" fill="#cfe3a9"/><path d="M-900 100Q-40 60 40 130t10 70-950 40zM-900 470Q0 440 90 500t40 80H-900z" fill="#cfe3a9"/>
  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M850 510q10-8 20 0t20 0M910 470q10-8 20 0t20 0M790 545q10-8 20 0t20 0"/></g>`};
@@ -429,13 +483,13 @@ function plan(){if(plans[mapKey])return plans[mapKey];
  return plans[mapKey]={paths,pos}}
 const cx2=document.createElement('canvas').getContext('2d');
 const wide=(t,f)=>{cx2.font=f+' "M PLUS Rounded 1c","Yu Gothic UI",sans-serif';return cx2.measureText(t).width};
-function sign(k,[x,y,en,j,m]){const w=Math.ceil(Math.max(wide(en,'800 16px'),wide(j,'700 13px')))+(m.i?56:20),[dx,dy,e]=m.d,L=e=='s'?dx:e=='e'?dx-w:dx-w/2,T=dy-20,tx=L+(m.i?46:10);
+function sign(k,[x,y,en,j,m]){if(m.lm){j=en+' 駅';en=m.lm[0].replace(/^the /,'')}const w=Math.ceil(Math.max(wide(en,'800 16px'),wide(j,'700 13px')))+(m.i?56:20),[dx,dy,e]=m.d,L=e=='s'?dx:e=='e'?dx-w:dx-w/2,T=dy-20,tx=L+(m.i?46:10);
  const px=Math.max(L+4,Math.min(L+w-4,0)),py=Math.max(T+4,Math.min(T+36,0));
- const up=dy<-30,gx=up?L+w-3:L+w/2-37,gy=up?T+10:T+37; /* signs above the dot carry their tag on the right */
+ const aside=dy<-30||y+T+58>H,gx=!aside?L+w/2-37:x+L+w+71>W?L-71:L+w-3,gy=aside?T+10:T+37; /* signs above the dot carry their tag on the right */
  const tag=(c,t,f)=>`<g class="tag ${c}"><rect x="${gx}" y="${gy}" width="74" height="19" rx="9" fill="${f}"/><text x="${gx+37}" y="${gy+14}" text-anchor="middle">${t}</text></g>`;
  return `<path class="lead" d="M0 0L${px} ${py}"/><rect class="plate" x="${L}" y="${T}" width="${w}" height="40" rx="9"/>${m.i?`<rect x="${L+4}" y="${T+3}" width="36" height="34" rx="6" fill="#fff"/><svg x="${L+6}" y="${T+4}" width="32" height="32" viewBox="0 0 48 48">${I[m.i]}</svg>`:''}<text x="${tx}" y="${T+18}">${en}</text><text class="ja" x="${tx}" y="${T+34}">${j}</text>${tag('s','今ここ','#8f3510')}${tag('d','ゴール','#0b7a5b')}`}
 function draw(){
- const L=Object.entries(M.lines),PL=plan();
+ const L=Object.entries(M.lines),PL=plan();$('#zoom').className=mapKey=='london'?'top':'';
  $('#map').innerHTML=SCENE[mapKey].replaceAll('<g fill="none" stroke="#fff"','<g class="wave" fill="none" stroke="#fff"').replace(/(<g transform="translate\([\d ]+\)">)([\s\S]*?)<\/g>/,'$1<g class="boat">$2</g></g>')+
  L.map(([k,l])=>{const d=PL.paths[k];return `<g class="line" data-l="${k}"><path class="leg" d="${d}" stroke="${l.c}" stroke-width="7"/>`+(l.dash?`<path class="leg" d="${d}" stroke="#fff" stroke-width="3" stroke-dasharray="7 9" style="stroke-linecap:butt"/>`:'')+'</g>'}).join('')+'<g id="hl"></g>'+
  Object.entries(M.st).sort((a,b)=>!!a[1][4]-!!b[1][4]).map(([k,p],n)=>`<g class="stop ${p[4]?'major':''}" data-s="${k}" transform="translate(${PL.pos[k].join(' ')})" ${p[4]?`role="button" aria-label="${p[2]}"`:''}><g class="sc"><g class="pi" style="animation-delay:${n*7}ms">${p[4]?sign(k,p):''}<circle class="hit" r="${p[4]?24:7}" fill="#fff" opacity="0"/><circle class="dot" r="${p[4]?11:5}" fill="#fff" stroke="#17343b" stroke-width="${p[4]?4:2}"/><g class="num"></g>${p[4]?'':`<title>${p[2]} ${p[3]}</title>`}</g></g></g>`).join('')+
@@ -444,7 +498,7 @@ function draw(){
  $('#key').innerHTML=L.map(([k,l])=>`<span><i class="${l.dash?'dash':''}" style="--k:${l.c};background-color:${l.c}"></i>${l.en}</span>`).join('');
  view()}
 const stopEl=id=>$(`.stop[data-s="${id}"]`);
-const mark=(id,c)=>stopEl(id).classList.add(c);
+const mark=(id,c)=>{const e=stopEl(id);e.classList.add(c);e.parentNode.insertBefore(e,$('#dust'))}; /* on top, so its tag is never hidden */
 const put=(sel,id,html)=>{const[x,y]=M.st[id];$(sel).innerHTML=html;$(sel).setAttribute('transform',`translate(${x} ${y})`);view()};
 const tramAt=id=>put('#tram',id,`<g class="sc"><g class="bob"><svg x="-21" y="-24" width="42" height="42" viewBox="0 0 48 48">${I.tram}</svg></g></g>`);
 
@@ -493,7 +547,7 @@ const TX={
 function val(k,j){const v=G.v[k];if(k=='start')return j?ja(G.start):short(G.start);if(k=='dest')return G.found?(j?ja(G.dest):nm(G.dest)):null;if(v==null)return null;
  if(k=='line'||k=='line2')return j?M.lines[v].ja:M.lines[v].en;if(k=='hub')return j?ja(v):short(v);if(k=='n')return j?v+'駅目':NUM[v]+(v==1?' stop':' stops')}
 function sentence(b){const now=b===G.now,see=b.help?0:script,gap=(w,on)=>on?`<span class="gap">${w[0]}${'_'.repeat(Math.max(2,w.length-1))}</span>`:w;
- let h=TX[b.k][0].split(/(\[\w+\]|\{\w+\})/).map(t=>{if(t[0]=='['){const k=t.slice(1,-1),v=val(k);if(k=='dest'&&!v)return'<span class="secret">？？？</span>';if(b.slots?.includes(k))return`<span class="slot ${now&&G.slot==k?'active':''} ${v?'done':''} ${G.pop?.k==k&&performance.now()-G.pop.t<80?'popped':''}" data-k="${k}">${v||'?'}</span>`;return v||'...'}
+ let h=TX[b.k][0].split(/(\[\w+\]|\{\w+\})/).map((t,n,all)=>{if(t[0]=='['){const k=t.slice(1,-1);let v=val(k);if(k=='dest'&&v&&/\. $/.test(all[n-1]))v=v[0].toUpperCase()+v.slice(1);if(k=='dest'&&!v)return'<span class="secret">？？？</span>';if(b.slots?.includes(k))return`<span class="slot ${now&&G.slot==k?'active':''} ${v?'done':''} ${G.pop?.k==k&&performance.now()-G.pop.t<80?'popped':''}" data-k="${k}">${v||'?'}</span>`;return v||'...'}
   if(t[0]=='{')return gap(t.slice(1,-1),see>0);return see>1?t.replace(/[A-Za-z’]{2,}/g,w=>gap(w,true)):t}).join('');
  h=h.replace(/(<span class="(?:slot|secret)[^>]*>[^<]*<\/span>)([.,?])/g,'<span style="white-space:nowrap">$1$2</span>');
  if(b.help||b.ja)h+=`<em>${TX[b.k][1].replace(/\[(\w+)\]/g,(m,k)=>val(k,1)||'〇〇')}</em>`;return h}
@@ -510,10 +564,40 @@ const DO={speak:'<path d="M8 10h30v20H22l-8 8v-8H8z"/><path d="M15 17h16M15 23h1
 const todo=(w,d,head,sub)=>{const E=$('#todo'),fresh=E.dataset.h!=w+head;E.dataset.h=w+head;E.className=w+(d=='speak'?' talk':'');if(fresh){E.offsetWidth;E.classList.add('in')}E.innerHTML=person(w,G.face)+`<div><small>${w=='T'?'Traveler 旅行者':'Resident 地元の人'}</small><b>${head}</b>${sub?`<small>${sub}</small>`:''}</div><svg class="do" viewBox="0 0 46 46" aria-hidden="true">${DO[d]}</svg>`;seats(w)};
 const stage=n=>{const L=lvl?['たずねる','場所','1本目','2本目','お礼']:['たずねる','場所','案内','お礼'];$('#steps').innerHTML=L.map((t,k)=>`<span class="${k<n?'past':k==n?'cur':''}">${t}</span>`).join('')};
 const warn=m=>m?`<p class="bad">${m}</p>`:'';
+/* ---------- guide: dims the page except what to look at, and points at what to tap ----------
+ items: {q: selector or function, w: who (T/R), t: text, tap: point the hand here, side: 'L' puts the tip in the panel pointing at the map}
+ level 2 (first round) also points at the right answer, level 1 (second round) only shows where to look, 0 is off */
+let guideOn=true,tips=[],ticking=false,coachSig='';
+const guide=()=>!guideOn||!G||!G.tut?0:G.tut=='all'?2:Math.max(0,2-G.got.length);
+function coach(...a){tips=a;coachSig='';if(!ticking){ticking=true;requestAnimationFrame(coachTick)}}
+function coachTick(){const c=$('#coach'),g=guide(),live=tips.length&&g&&$('#over').hidden&&!$('#game').hidden;
+ if(!live){c.hidden=true;coachSig='';if(!tips.length||!g){ticking=false;return}return requestAnimationFrame(coachTick)}
+ const L=tips.map(t=>{const e=typeof t.q=='function'?t.q():$(t.q),b=e?.getBoundingClientRect();return b&&b.width?{...t,e,b}:null}).filter(Boolean),pb=$('#panel').getBoundingClientRect(),wide=innerWidth>860;
+ const td=$('#todo').getBoundingClientRect(),sig=[g,innerWidth,innerHeight,td.left|0,td.top|0,td.height|0,'']+L.map(t=>[t.b.left|0,t.b.top|0,t.b.width|0,t.b.height|0,t.t].join()).join('|');
+ if(sig!=coachSig){coachSig=sig;c.hidden=false;c.classList.toggle('soft',g<2);
+  const hole=b=>{const p=b.width<60?16:5,x=b.left-p,y=b.top-p,w=b.width+2*p,h=b.height+2*p,q=Math.min(14,w/2,h/2);return`M${x+q} ${y}h${w-2*q}a${q} ${q} 0 01${q} ${q}v${h-2*q}a${q} ${q} 0 01-${q} ${q}h-${w-2*q}a${q} ${q} 0 01-${q}-${q}v-${h-2*q}a${q} ${q} 0 01${q}-${q}z`};
+  const show=[{b:$('#todo').getBoundingClientRect()},...L];
+  c.querySelector('mask path').setAttribute('d',show.map(t=>hole(t.b)).join(''));
+  const T=L.filter(t=>t.t),box=$('#tips');box.innerHTML=T.map((t,i)=>`<div class="tip ${t.w}">${T.length>1?`<i>${i+1}</i>`:''}<span>${t.t}</span></div>`).join('');
+  let low=-99;T.forEach((t,i)=>{const e=box.children[i],w=e.offsetWidth,h=e.offsetHeight;let x,y,k;const cx=t.b.left+t.b.width/2,cy=t.b.top+t.b.height/2;
+   if(t.side&&wide){k='toL';x=pb.left+20;y=innerHeight*.62-h/2}
+   else if(wide&&t.b.left>pb.left-5){k='toR';x=Math.min(t.b.left,pb.left+20)-w-20;y=Math.max(cy-h/2,low+14);y=Math.min(y,innerHeight-h-8);low=y+h}
+   else{const up=t.b.top-h-(t.b.width<60?34:22)>66;k=up?'toD':'toU';x=Math.max(8,Math.min((wide?pb.left:innerWidth)-w-8,cx-w/2));y=up?t.b.top-h-(t.b.width<60?34:22):t.b.bottom+(t.tap?74:22);e.style.setProperty('--ax',Math.max(12,Math.min(w-32,cx-x-10))+'px')}
+   e.classList.add(k);e.style.transform=`translate(${x|0}px,${y|0}px)`});
+  const p=L.find(t=>t.tap),hd=$('#hand');hd.style.display=p?'':'none';if(p){const small=p.b.width<60;hd.style.transform=`translate(${(small?p.b.left+p.b.width/2:p.b.left+Math.min(p.b.width*.72,p.b.width-26))-22|0}px,${p.b.top+p.b.height*(small?.62:.55)|0}px)`}}
+ requestAnimationFrame(coachTick)}
+const chip=v=>`#act [data-v="${v}"]`;
+/* the shortest right answer for each block (first round only) */
+const answer=k=>{const by=(L,f)=>[...L].sort((a,b)=>f(a)-f(b))[0],K=Object.keys(M.lines);
+ if(k=='line')return lvl?by(K.filter(l=>goodHubs(l).length),l=>trip(l,goodHubs(l)[0])):by(K.filter(l=>has(l,G.start,G.dest)),l=>count(l,G.start,G.dest));
+ if(k=='hub')return goodHubs(G.v.line)[0];if(k=='line2')return by(via(G.v.line,G.v.hub,G.dest),l=>count(l,G.v.hub,G.dest));
+ const l=G.v.line2||G.v.line;return count(l,G.v.line2?G.v.hub:G.start,G.dest)};
+
 /* speak a finished sentence; the partner confirms */
 async function speak(b){G.now=b;G.slot=null;log();const l=b.w=='T'?'R':'T';
  need(0);todo(b.w,'speak','声に出して言おう','文をタップするとヒントが出るよ。');
- act(`<button class="go" data-go="1">${l=='T'?'旅行者':'地元の人'}：聞こえたよ</button>`);await press();ok()}
+ act(`<button class="go" data-go="1">${l=='T'?'旅行者':'地元の人'}：聞こえたよ</button>`);
+ const me=b.w=='T'?'旅行者':'地元の人',you=b.w=='T'?'地元の人':'旅行者';coach({q:'.say.now',w:b.w,t:me+'：\nこの英文を声に出して読もう'},{q:'#act .go',w:l,t:you+'：\n聞こえたら、ここをタップ',tap:1});await press();coach();ok()}
 
 /* fill the blocks, then check */
 async function build(b,slots,check){b.slots=slots;let msg='';
@@ -535,14 +619,17 @@ async function build(b,slots,check){b.slots=slots;let msg='';
    const c=check(k);if(c){msg=c;no();G.v[k]=null;if(k=='n')tally()}else{G.pop={k,t:performance.now()};tone(660,0,.09);tone(990,.07,.12)}
    show()};
   const show=()=>{G.slot=slots.find(k=>G.v[k]==null)||null;
-   if(!G.slot){tapStop=null;need(0);return res()}
+   if(!G.slot){tapStop=null;need(0);coach();return res()}
    log();const k=G.slot;
    if(k=='n'){if(!seq.length)tally();todo('R','tap','駅を数えよう','駅を1つずつタップして、英語で数えよう。')}
    else if(k=='hub'){focus([G.v.line],[...stopsOf(G.v.line),G.dest]);need('find','R');$('#map').classList.add('any');tapStop=set;todo('R','tap','どこで乗りかえる？','下から選ぶか、地図の駅をタップ。')}
    else{need(0);todo('R','choose','何線に乗る？','線の色を地図で見よう。')}
    const isNew=!memo[k];act(warn(msg)+`<div class="row ${isNew?'new':''}">${(memo[k]=memo[k]||opts(k)).map(([v,t],n)=>`<button class="chip" style="--n:${n}" data-v="${v}">${t}</button>`).join('')}</div>`);
    if(k[0]=='l')$('#act').querySelectorAll('[data-v]').forEach(e=>{e.onpointerenter=()=>focus([e.dataset.v],[...stopsOf(e.dataset.v),G.start,G.dest]);e.onpointerleave=()=>G.slot==k&&focus()});
-   $('#act').querySelectorAll('[data-v]').forEach(e=>e.onclick=()=>set(e.dataset.v))};
+   $('#act').querySelectorAll('[data-v]').forEach(e=>e.onclick=()=>set(e.dataset.v));
+   const right=()=>guide()>1?$(chip(answer(k)))||$('#act .row'):$('#act .row');
+   if(k=='n')coach({q:()=>$('#map .next .dot'),w:'R',t:'地元の人：光っている駅を\n順番にタップして数えよう',tap:1},{q:'#mapbox'},{q:()=>$('#map .next')?null:right(),w:'R',t:'地元の人：\n数えた数をタップ',tap:guide()>1});
+   else coach({q:'.slot.active',w:'R',t:{line:'地元の人：\n最初に乗る線を入れよう',hub:'地元の人：\n乗りかえる駅を入れよう',line2:'地元の人：\n次に乗る線を入れよう'}[k]},{q:right,w:'R',t:guide()>1?'ここをタップ':'この中から1つタップ',tap:guide()>1},{q:'#mapbox'})};
   render=show;show()})}
 
 /* QR code for https://nagasakimark.github.io/rle6/ */
@@ -560,17 +647,19 @@ function deal(){const homes=lvl?(lvl==2?places():M.home2):[M.home];let all=[];
 
 async function go(l,a,b){act('');G.now=null;log();todo('T','ride',`${ja(b)}へ出発！`,'');focus([l],[a,b]);await ride(l,a,b);focus();await new Promise(r=>setTimeout(r,350))}
 async function mission(){
- const me=run;W=M.w||900;[G.start,G.dest]=deal();G.v={};G.way={};G.found=false;G.log=[];G.now=null;G.slot=null;G.face=rnd(looks.length);
+ const me=run;W=M.w||900;label();[G.start,G.dest]=deal();G.v={};G.way={};G.found=false;G.log=[];G.now=null;G.slot=null;G.face=rnd(looks.length);
  V.x=W/2;V.y=H/2;V.z=1;anim++;draw();mark(G.start,'start');tramAt(G.start);focus();need(0);whole();stamps();stage(0);log();act('');todo('T','speak','準備しよう','');
  await peek(true);
  /* 1 ask: the resident listens and taps the map */
  const a=bubble('T','ask');const again='<button class="plain" id="again">旅行者：カードをもう一度見る</button>';
  todo('T','speak','行き方をたずねよう','？？？に、カードの場所を入れて言おう。');
  act('<button class="go" data-go="1">地元の人：聞こえたよ</button><div>'+again+'</div>');$('#again').onclick=()=>peek();
- await press();ok();G.now=null;log();stage(1);
+ coach({q:'.say.now',w:'T',t:'旅行者：\n？？？にカードの場所を入れて\n声に出して読もう'},{q:'#act .go',w:'R',t:'地元の人：\n聞こえたら、ここをタップ',tap:1});
+ await press();coach();ok();G.now=null;log();stage(1);let misses=0;
  await new Promise(r=>{const show=m=>{act(warn(m)+'<div>'+again+'</div>');$('#again').onclick=()=>peek()};
   need('find','R');todo('R','tap','聞こえた場所をタップ','旅行者が言った場所はどこ？');show();
-  tapStop=s=>{if(me!=run||!M.st[s][4])return;if(s==G.dest){tapStop=null;need(0);ok();party(16,innerWidth*.3,innerHeight*.5);G.found=true;r()}else{no();show(s==G.start?`${ja(s)}は、今いる場所だよ。`:`${ja(s)}ではないよ。もう一度言ってもらおう。`)}}});
+  const seek=()=>coach({q:'#mapbox'},misses&&guide()>1?{q:()=>stopEl(G.dest).querySelector('.plate'),w:'R',t:'ここだよ！',tap:1}:{q:'#log',w:'R',side:1,t:'地元の人：聞こえた場所を\n地図からさがしてタップ'});seek();
+  tapStop=s=>{if(me!=run||!M.st[s][4])return;if(s==G.dest){tapStop=null;need(0);coach();ok();party(16,innerWidth*.3,innerHeight*.5);G.found=true;r()}else{no();show(s==G.start?`${ja(s)}は、今いる場所だよ。`:`${jd(s)}ではないよ。もう一度言ってもらおう。`);misses++;seek()}}});
  mark(G.dest,'dest');whole();stage(2);
  const NG=(l,s)=>`${M.lines[l].ja}は、${ja(s)}に止まらないよ。`;
  const cn=(l,x)=>k=>{if(k!='n')return;const i=ways(l(),x(),G.dest).findIndex(w=>size(w)==G.v.n);if(i<0)return'もう一度、駅を数えよう。最初の駅は数えないよ。';(G.way=G.way||{})[l()+x()]=i};
@@ -599,25 +688,28 @@ async function mission(){
  if(g=='swap'){G.leftT=!G.leftT;return mission()}
  if(g=='home')return home();
  if(g=='map'){mapKey=nextMap;M=MAPS[mapKey]}
- if(g=='next'){lvl++;script=LEVELS[lvl].s}begin()}
+ if(g=='next'){lvl++;script=LEVELS[lvl].s}begin(g=='next')}
 
-function begin(){run++;G={leftT:true,got:[],log:[],v:{}};$('#home').hidden=true;$('#game').hidden=false;$('#script').textContent=SCRIPTS[script];scrollTo(0,0);mission()}
-function home(){run++;$('#fx').innerHTML='';over('');tapStop=null;$('#game').hidden=true;$('#home').hidden=false;menu()}
-function menu(){hero();$('#maps').innerHTML=Object.entries(MAPS).map(([k,m])=>{const st=Object.values(m.st).filter(p=>p[4]?.i&&p[4].i!='station');return `<button data-m="${k}" style="--k:${CITY[k][0]}" aria-pressed="${k==mapKey}"><span class="pics">${st.slice(k=='tokyo'?2:0).slice(0,3).map(p=>ic(p[4].i)).join('')}</span><span>${m.name}<small>${m.ja}</small></span>${[0,1,2].every(n=>cleared[k+n])?STAR:''}</button>`}).join('');
+/* tut: guide the first two rounds (one in each role) */
+function begin(tut=true){run++;coach();G={leftT:true,got:[],log:[],v:{},tut};$('#home').hidden=true;$('#game').hidden=false;$('#script').textContent=SCRIPTS[script];scrollTo(0,0);mission()}
+function home(){run++;coach();$('#fx').innerHTML='';over('');tapStop=null;$('#game').hidden=true;$('#home').hidden=false;menu()}
+function menu(){hero();$('#maps').innerHTML=Object.entries(MAPS).map(([k,m])=>{const st=Object.values(m.st).filter(p=>p[4]?.i&&p[4].i!='station');return `<button data-m="${k}" style="--k:${CITY[k][0]}" aria-pressed="${k==mapKey}"><span class="pics">${st.slice({tokyo:2,london:3}[k]||0).slice(0,3).map(p=>ic(p[4].i)).join('')}</span><span>${m.name}<small>${m.ja}</small></span>${[0,1,2].every(n=>cleared[k+n])?STAR:''}</button>`}).join('');
  $('#levels').innerHTML=LEVELS.map((l,k)=>`<button data-l="${k}" style="--k:${['#2f8f4e','#d98200','#c23f5e'][k]}" aria-pressed="${k==lvl}">${glyph(k)}<span>${l.t}<small>${l.sub}</small></span>${cleared[mapKey+k]?STAR:''}</button>`).join('')}
-$('#home').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='start')return begin();if(b.id=='qr')return showQR();if(b.dataset.m){mapKey=b.dataset.m;M=MAPS[mapKey]}if(b.dataset.l){lvl=+b.dataset.l;script=LEVELS[lvl].s}menu()};
+$('#home').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='start')return begin(true);if(b.id=='qr')return showQR();if(b.dataset.m){mapKey=b.dataset.m;M=MAPS[mapKey]}if(b.dataset.l){lvl=+b.dataset.l;script=LEVELS[lvl].s}menu()};
 function showQR(){over(`<div class="card" role="dialog" aria-modal="true" aria-label="QRコード"><h2>スキャンしてプレイ</h2>${QR}<button class="go" id="qrx">とじる</button></div>`);const end=()=>{over('');$('#over').onclick=null;removeEventListener('keydown',esc);$('#qr').focus()},esc=e=>{if(e.key=='Escape')end()};$('#qrx').onclick=end;$('#over').onclick=e=>{if(e.target.id=='over')end()};addEventListener('keydown',esc)}
 $('#log').onclick=e=>{const b=e.target.closest('.say');if(b){const x=G.log[b.dataset.b];x.help=!x.help;log()}};
 $('#log').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.target.click()}};
 $('#quit').onclick=home;
 $('#script').onclick=e=>{script=(script+1)%3;e.target.textContent=SCRIPTS[script];log()};
+$('#gd').onclick=e=>{const on=guideOn&&guide()>0;guideOn=!on;if(guideOn)G.tut='all';label();coach(...tips)};
+const label=()=>$('#gd').textContent=guideOn&&guide()>0?'ガイド オン':'ガイド オフ';
 $('#snd').onclick=e=>{mute=!mute;e.target.textContent=mute?'音 オフ':'音 オン'};
 $('#full').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p?.catch(()=>{})}catch(e){}};
 
 /* ---------- home page picture ---------- */
 const HOUSE=['#e2632b','#0c7f86','#d94f7d','#3b7dd8'].map(c=>`<svg class="s" viewBox="0 0 60 60"><path d="M8 28h44v32H8z" fill="#fff7dd"/><path d="M2 30L30 6l28 24z" fill="${c}"/><path d="M24 40h12v20H24z" fill="#8a5a33"/><path d="M13 34h8v9h-8zM39 34h8v9h-8z" fill="#9ad8ea"/></svg>`),TREE='<svg class="s" viewBox="0 0 60 60"><path d="M27 38h6v22h-6z" fill="#8a5a33"/><circle cx="30" cy="24" r="20" fill="#4f9d4a"/><circle cx="23" cy="18" r="8" fill="#75b96a"/></svg>';
 $('#hills').innerHTML=[0,400,800].map(x=>`<g transform="translate(${x})"><path d="M0 60Q60 0 130 40T260 34 400 60V100H0z" fill="#9fd08c"/><path d="M0 78Q90 44 190 72T400 78V100H0z" fill="#74b765"/></g>`).join('');
-const CITY={nagasaki:['#0b7a5b','#fff3cf','#ffc933'],fukuoka:['#0079c2','#f4f8fb','#f08300'],osaka:['#c8202f','#f4f8fb','#ffc933'],tokyo:['#1f7a45','#eef2f0','#f39700']};
+const CITY={nagasaki:['#0b7a5b','#fff3cf','#ffc933'],fukuoka:['#0079c2','#f4f8fb','#f08300'],osaka:['#c8202f','#f4f8fb','#ffc933'],tokyo:['#1f7a45','#eef2f0','#f39700'],london:['#1c3f94','#f4f8fb','#dc241f']};
 const car=k=>{const[a,b,c]=CITY[k],T=k=='nagasaki';return `<svg viewBox="0 0 560 250"><g class="body">${T?'<path d="M250 26l34-26 34 26" fill="none" stroke="#17343b" stroke-width="5"/>':'<path d="M230 26l26-20h60" fill="none" stroke="#17343b" stroke-width="5"/>'}
 <path d="M34 42q8-18 30-18h${T?432:420}q24 0 34 ${T?18:26}z" fill="#55666b"/><path d="${T?'M26 42h508v166H26z':'M26 42h470q30 4 42 90v76H26z'}" fill="${b}"/><path d="M26 134h${T?508:512}v66q0 12-12 12H38q-12 0-12-12z" fill="${a}"/><path d="M26 130h${T?508:511}v10H26z" fill="${c}"/>
 ${[104,196,288,380].map((x,n)=>`<g transform="translate(${x} 54)"><clipPath id="win${n}"><rect width="78" height="72" rx="10"/></clipPath><g clip-path="url(#win${n})"><rect width="78" height="72" fill="#9ad8ea"/><g class="wave1"><svg x="-3" y="2" width="84" height="84" viewBox="0 0 100 100">${n==1?person('R'):person('T',[0,0,1,4][n])}</svg></g></g><rect x="1.500" y="1.500" width="75" height="69" rx="10" fill="none" stroke="#17343b" stroke-width="3"/></g>`).join('')}
@@ -634,7 +726,7 @@ const STAR='<svg class="clear" viewBox="0 0 24 24" aria-label="クリア"><path 
 let cleared={};try{cleared=JSON.parse(localStorage.getItem('tramhelper')||'{}')||{}}catch(e){}
 const clearNow=()=>{cleared[mapKey+lvl]=1;try{localStorage.setItem('tramhelper',JSON.stringify(cleared))}catch(e){}};
 menu();
-window.__t={canChange,goodHubs,ways,size,oneChange,direct,places,TX,get G(){return G},get M(){return M},count,has,via,MAPS};
+window.__t={answer,guide,nm,canChange,goodHubs,ways,size,oneChange,direct,places,TX,get G(){return G},get M(){return M},count,has,via,MAPS};
 }
 </script>
 </body></html>
